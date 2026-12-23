@@ -1,13 +1,12 @@
 public class InventoryItem {
-    private int itemId;
+    private final int itemId;
     private String itemName;
     private int stockQuantity;
     private int maxStockCapacity;
     private static int idGenerator = 1;
 
     public InventoryItem() {
-        itemId = idGenerator;
-        idGenerator++;
+        itemId = idGenerator++;
         itemName = "Unknown";
         stockQuantity = 0;
         maxStockCapacity = 100;
@@ -50,8 +49,12 @@ public class InventoryItem {
         }
     }
 
+    private boolean isValidQuantity(int amount) {
+        return amount > 0;
+    }
+
     public boolean restock(int amount) {
-        if (amount <= 0 || stockQuantity + amount > maxStockCapacity) {
+        if (!isValidQuantity(amount) || amount > maxStockCapacity - stockQuantity) {
             return false;
         }
         stockQuantity += amount;
@@ -59,7 +62,7 @@ public class InventoryItem {
     }
 
     public boolean sell(int amount) {
-        if (amount <= 0 || amount > stockQuantity) {
+        if (!isValidQuantity(amount) || amount > stockQuantity) {
             return false;
         }
         stockQuantity -= amount;
